@@ -10,6 +10,8 @@ SPDX-License-Identifier: Apache-2.0
 
 ## Section
 
+<video src="https://private-user-images.githubusercontent.com/988563/726743859-46709f03-3769-4f46-bda1-a982e618606f.mp4" type="video/mp4" preload="auto" crossorigin="anonymous" style="max-height:640px; min-height: 200px" loop controls autoplay muted controls />
+
 ```elixir
 
 ```
