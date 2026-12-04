@@ -323,15 +323,15 @@ defmodule Fledex.Leds do
     end
   end
 
-  def light(leds, led, opts) do
-    raise ArgumentError,
-      message:
-        "unknown data - leds: #{inspect(leds)}, rgb: #{inspect(led)}, opts: #{inspect(opts)}"
+  # v1.20 and above is more precise and will throw a warning
+  # thefore commenting ou this test as from that version on.
+  unless Version.match?(System.version(), ">= 1.20.0") do
+    def light(leds, led, opts) do
+      raise ArgumentError,
+        message:
+          "unknown data - leds: #{inspect(leds)}, rgb: #{inspect(led)}, opts: #{inspect(opts)}"
+    end
   end
-
-  # defp do_light(_leds, _rgb, offset, _repeat) when offset <= 0 do
-  #   raise ArgumentError, message: "the offset needs to be > 0 (found: #{offset})"
-  # end
 
   @spec do_light(t, Types.color() | t, integer, integer) :: t
   defp do_light(_leds, _rgb, _offset, repeat) when repeat <= 0 do

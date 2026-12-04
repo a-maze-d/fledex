@@ -24,17 +24,18 @@ SPDX-License-Identifier: Apache-2.0
 Fledex is a small [Elixir](https://elixir-lang.org/) library primarily intended for educational purposes.
 It is written for a RaspberryPi Zero W running [Nerves](https://nerves-project.org/) especially with a [Nerves-Livebook](https://hexdocs.pm/nerves/getting-started.html#nerves-livebook), but you could use it without Nerves or Livebook.
 
-The intent of the library is to simplify the programming of a programmable LED strip (currently based on a [WS2801 chip](https://cdn-shop.adafruit.com/datasheets/WS2801.pdf)) and thereby to make it accessible even for kids.
+The intent of the library is to simplify the programming of a programmable LED strip, like the ones based on the [WS2801](https://cdn-shop.adafruit.com/datasheets/WS2801.pdf) or [WS2812](https://www.ledyilighting.com/wp-content/uploads/2025/02/WS2812B-datasheet.pdf) chip, and make it even accessible to kids.
 
 The idea is to introduce easy LED programming concepts as simply as [SonicPi](https://sonic-pi.net/) did for music.
 The library was developed in collaboration with my son and hopefully we can push it to become better over time. For my son the goal will be to connect the LEDs to some music and to animate the LEDs depending on the beat.
 
 Quite a lot of inspiration came from the [FastLED project](http://fastled.io/) and quite a few of their functions got reimplemented in Elixir. Therefore you might want to look at that library. It is probably also the most appropriate library if you need performance.
 
+Fledex was presented on [Goatmire 2026](https://2026.goatmire.com/), [check out the video](https://video.goatmire.com/2026/driving-leds-with-fledex)
+
 ## Installation
 
-The library is [available in Hex](https://hex.pm/packages/fledex), the package can be installed
-by adding `:fledex` to your list of dependencies in `mix.exs`:
+The library is [available in Hex](https://hex.pm/packages/fledex), the package can be installed by adding `:fledex` to your list of dependencies in `mix.exs`:
 
 ```elixir
 def deps do

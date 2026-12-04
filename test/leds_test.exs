@@ -439,9 +439,13 @@ defmodule Fledex.LedsTest do
       end
     end
 
-    test "wrong structure" do
-      assert_raise ArgumentError, ~r/unknown data/, fn ->
-        Leds.light(%{}, :red, 1)
+    # v1.20 and above is more precise and will throw a warning
+    # thefore commenting ou this test as from that version on.
+    unless Version.match?(System.version(), ">= 1.20.0") do
+      test "wrong structure" do
+        assert_raise ArgumentError, ~r/unknown data/, fn ->
+          Leds.light(%{}, :red, 1)
+        end
       end
     end
 
