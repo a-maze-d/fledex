@@ -94,6 +94,7 @@ defmodule Fledex.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:precompiled, "~> 0.10", runtime: false},
       # {:circuits_i2c, "~> 2.0"},
       {:circuits_spi, "~> 2.0"},
       # {:circuits_gpio, "~> 2.0"},
@@ -255,7 +256,8 @@ defmodule Fledex.MixProject do
     [
       docs: ["docs.fledex.colors", "docs"],
       # test: ["coveralls.html"],
-      reuse: [&run_reuse/1]
+      reuse: [&run_reuse/1],
+      "deps.loadpaths": ["deps.compile precompiled", "precompiled.deps", "deps.loadpaths"]
     ]
   end
 
