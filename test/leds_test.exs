@@ -166,6 +166,12 @@ defmodule Fledex.LedsTest do
       assert map_size(leds.leds) == 2
     end
 
+    test "light on negative offset position" do
+      # the led will not be visible, but it's possible to set it
+      leds = Leds.leds(2) |> Leds.light(0xFF0000, offset: -1)
+      assert Leds.get_light(leds, -1) == 0xFF0000
+    end
+
     test "embedding leds in leds" do
       offset = 5
 
@@ -428,11 +434,6 @@ defmodule Fledex.LedsTest do
   end
 
   describe "errors" do
-    test "light on negative offset position" do
-      leds = Leds.light(Leds.leds(2), :red, offset: -1)
-      assert Leds.get_light(leds, -1) == 0xFF0000
-    end
-
     test "wrong argument" do
       assert_raise ArgumentError, ~r/The options are a list, but not a keyword list/, fn ->
         Leds.light(Leds.leds(2), :red, [1, 2])
