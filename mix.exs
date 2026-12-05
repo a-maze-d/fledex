@@ -62,7 +62,10 @@ defmodule Fledex.MixProject do
 
   # specified per env which compilation options to use
   # the color creation can take quite a while, therefore increasing the threshold
-  defp elixirc_options(_), do: [long_compilation_threshold: 60_000]
+  defp elixirc_options(_), do: [
+    long_compilation_threshold: 60, 
+    long_verification_threshold: 60
+  ]
 
   # Run "mix help compile.app" to learn about applications.
   def application do
