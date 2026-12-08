@@ -36,10 +36,6 @@ defmodule Fledex.Utils.DslTest do
       assert Dsl.apply_effect(Test, [b: :green], [block]) == %{
                name: %{effects: [{Test, [b: :green]}]}
              }
-
-      assert_raise ArgumentError, fn ->
-        Dsl.apply_effect(Test, %{}, block)
-      end
     end
 
     test "configure_strip (debug only)" do

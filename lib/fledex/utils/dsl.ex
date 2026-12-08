@@ -81,11 +81,6 @@ defmodule Fledex.Utils.Dsl do
     |> Map.new()
   end
 
-  def apply_effect(module, options, block) do
-    raise ArgumentError,
-          "Unknown block. I don't know how to apply the effect #{module} with options #{inspect(options)} on #{inspect(block)}"
-  end
-
   @doc """
   This function creates the configuration for an led strip
   """

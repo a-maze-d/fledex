@@ -53,7 +53,6 @@ defmodule Fledex.Effect.BellCurveTest do
 
     test "caching test" do
       triggers = %{default: 128}
-      assert !Map.has_key?(triggers, :bell_values)
 
       {_leds, _count, triggers} =
         BellCurve.do_apply(@leds, 9, [cache: true, multiplier: 10], triggers, @context)

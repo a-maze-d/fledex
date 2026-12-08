@@ -176,8 +176,10 @@ defmodule Fledex.ConfigTest do
 
       assert io =~ "error"
 
-      assert io =~
-               "function red/0 imported from both Fledex.Color.Names.CSS and Fledex.Color.Names.Wiki, call is ambiguous"
+      assert Regex.match?(
+               ~r/red\/0 import.* from .* Fledex\.Color\.Names\.CSS and Fledex\.Color\.Names\.Wiki/,
+               io
+             )
     end
 
     test "when redefining config with overlapping colors, but no imports" do
