@@ -207,12 +207,13 @@ defmodule Fledex.MixProject do
         "livebooks/8_fledex_component.livemd",
         "livebooks/9_fledex_jobs.livemd",
         "livebooks/10_fledex_coordinators.livemd",
+        "livebooks/school/funktion.livemd",
         "livebooks/school/licht_und_farben.livemd",
         "livebooks/school/hardware_erklaerung.livemd"
       ],
       groups_for_extras: [
         LiveBooks: ~r/livebooks\/[^\/]*\.(?:live)?md/,
-        "LiveBooks (German)": ~r/livebooks\/school/,
+        "School (German)": ~r/livebooks\/school/,
         "Other Project Info": [
           "SECURITY.md",
           "CLA.md",
