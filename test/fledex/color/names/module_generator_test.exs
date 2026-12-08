@@ -12,18 +12,18 @@ defmodule Fledex.Color.Names.ModuleGeneratorTest do
 
   alias Fledex.Leds
 
-  defmodule TestNames do
-    use Fledex.Color.Names.ModuleGenerator,
-      filename: "module_generator_test_file.csv",
-      name_pattern: ~r/^[a].*$/i,
-      drop: 1,
-      splitter_opts: [separator: ",", split_opts: [parts: 11]],
-      converter: &Converter.converter/1,
-      module: __MODULE__
-  end
-
   describe "check function creation" do
     test "we created color functions with different arities" do
+      defmodule TestNames do
+        use Fledex.Color.Names.ModuleGenerator,
+          filename: "module_generator_test_file.csv",
+          name_pattern: ~r/^[a].*$/i,
+          drop: 1,
+          splitter_opts: [separator: ",", split_opts: [parts: 11]],
+          converter: &Converter.converter/1,
+          module: __MODULE__
+      end
+
       # we just `use`ed the DSL module in our TestNames module and that
       # should create a lot of functions for the different colors.
       functions = TestNames.__info__(:functions)

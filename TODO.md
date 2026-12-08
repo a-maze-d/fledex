@@ -58,6 +58,9 @@ Even though this library is published, there are things I still want to do befor
   - [ ] Rethink the clustering and check whether the new livebook API endpoints might make it easier to cluster. Currently it seems to be quite complicated.
   - [ ] Provide examples on how to cluster
   - [ ] Add an example where several nodes are connected to transfer pubsub messages accross nodes
+  - [ ] Look more into https://openrgb.org. Maybe create an interconect?
+  - [ ] Mirror effect
+  - [ ] Effect sequencer (kind of what the controller is for)
   - [ ] Implement music beat through clustering
 - [ ] setting up livebook (a really working version) on windows is anything than easy :-( Can we do something about it? Investigate (v0.10)
 - [ ] Create smartcells? (v1.x)

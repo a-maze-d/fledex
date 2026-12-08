@@ -62,7 +62,11 @@ defmodule Fledex.MixProject do
 
   # specified per env which compilation options to use
   # the color creation can take quite a while, therefore increasing the threshold
-  defp elixirc_options(_), do: [long_compilation_threshold: 60_000]
+  defp elixirc_options(_),
+    do: [
+      long_compilation_threshold: 60,
+      long_verification_threshold: 60
+    ]
 
   # Run "mix help compile.app" to learn about applications.
   def application do
@@ -94,6 +98,7 @@ defmodule Fledex.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:precompiled, "~> 0.10", runtime: false},
       # {:circuits_i2c, "~> 2.0"},
       {:circuits_spi, "~> 2.0"},
       # {:circuits_gpio, "~> 2.0"},
@@ -202,12 +207,13 @@ defmodule Fledex.MixProject do
         "livebooks/8_fledex_component.livemd",
         "livebooks/9_fledex_jobs.livemd",
         "livebooks/10_fledex_coordinators.livemd",
+        "livebooks/school/funktion.livemd",
         "livebooks/school/licht_und_farben.livemd",
         "livebooks/school/hardware_erklaerung.livemd"
       ],
       groups_for_extras: [
         LiveBooks: ~r/livebooks\/[^\/]*\.(?:live)?md/,
-        "LiveBooks (German)": ~r/livebooks\/school/,
+        "School (German)": ~r/livebooks\/school/,
         "Other Project Info": [
           "SECURITY.md",
           "CLA.md",
@@ -255,7 +261,8 @@ defmodule Fledex.MixProject do
     [
       docs: ["docs.fledex.colors", "docs"],
       # test: ["coveralls.html"],
-      reuse: [&run_reuse/1]
+      reuse: [&run_reuse/1],
+      "deps.loadpaths": ["deps.compile precompiled", "precompiled.deps", "deps.loadpaths"]
     ]
   end
 

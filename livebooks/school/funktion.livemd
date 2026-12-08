@@ -8,19 +8,26 @@ SPDX-License-Identifier: Apache-2.0
 
 # Schule: Was ist eine Funktion?
 
-## Wie berechnet man den Umfang eines Rechtecks?
+## Motivation
+Fledex ist ein Softwarebibliothek in der Programmiersprache [Elixir](https://elixir-lang.org/). Elixir ist eine [funktionale Programmiersprache](https://de.wikipedia.org/wiki/Funktionale_Programmierung). Funktionen sind ein fundamentaler Bestandteil der Sprache und deshalb ist es gut zu verstehen was Funktionen sind.
 
-Wenn wir ein Rechteck mit den Seitenlängen a und b haben
+
+## Funktionen in der Mathematik
+
+Dazu machen wir einen kleinen Abstecher in die Mathematik. Wie berechnet man den Umfang eines Rechtecks?
+
+Wenn wir ein Rechteck mit den Seitenlängen $a$ und $b$ haben, dann berechnen wir den Umfang wie folgt:
 
 ![](files/rectangle.drawio.svg)
 
-dann berechnen wir den Umfang wie folgt: wir zählen alle Seitenlängen zusammen und nachdem immer 2 Seiten gleich lang sind ergibt sich der Umfang als:
+Wir zählen alle Seitenlängen zusammen. Nachdem immer 2 Seiten gleich lang sind ergibt sich der Umfang als:
 
 $$
 \begin{aligned}
 U = 2 \times a + 2 \times b
 \end{aligned}
 $$
+
 Wir konnten den Umfang berechnen, ohne dass wir die genaue Seitenlänge kennen. Wir verwenden die 2 Variablen $a$ und $b$. Wir können jetzt den Umfang ($U$) eines beliebigen Rechtecks berechnen indem wir die genauen Seitenlängen für unsere Variablen eingeben. Zum Beispiel mit $a = 3cm$, $b = 2cm$ ergibt sich:
 
 $$
@@ -32,13 +39,15 @@ U & = 2 \times a & + & 2 \times b\\
 \end{aligned}
 $$
 
-Die Umfangsberechnung nennt man eine Funktion. Am Anfang kennen wir noch nicht die Seitenlängen, aber wir können Trotzdem den Umfang (mit den Variablen) angeben.
+Die Umfangsberechnung nennt man eine Funktion. Am Anfang kennen wir noch nicht die Seitenlängen, aber wir können trotzdem den Umfang (mit den Variablen) angeben.
 
 Das Gleiche können wir auch mit einem Kreis machen, oder der Berechnung der Fläche.
 
+## Funktionen bei der Programmierung
+
 Beim Programmieren machen wir genau das Gleiche. Wir definieren Funktionen (mit Variablen) und das Ergebnis hängt von den Variablen ab. Die Berechnung kann sehr einfach oder sehr kompliziert sein. Das Ergebnis wird immer das Gleiche sein, wenn man die gleichen Variablen verwendet (so wie bei unserer Umfangsberechnung auch)
 
-Lass uns diese Funktionen definieren (mit `def`). Wir müssen dazu zuerst ein `module` definieren (mit `defmodule`) welches hilft um Funktionen zu gruppieren.
+Lass uns diese Funktionen definieren (mit `def`). Wir müssen dazu zuerst ein Module definieren (mit `defmodule`). Dieses hilft um Funktionen zu gruppieren.
 
 ```elixir
 defmodule Rechteck do

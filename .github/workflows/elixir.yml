@@ -28,11 +28,18 @@ jobs:
             otp: 28
           - elixir: 1.19.x
             otp: 28
+          - elixir: 1.19.x
+            otp: 29
+          - elixir: 1.20.x
+            otp: 29
             coverage: true
             other_checks: true
+          # - elixir: 1.21.0-rc.0-otp-29
+          #   otp: 29
+          #   dev: true
     steps:
     - name: Harden the runner (Audit all outbound calls)
-      uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 
       with:
         egress-policy: audit
 
@@ -41,11 +48,21 @@ jobs:
       with:
         fetch-depth: 0
  
-    - name: Set up Elixir
+    - name: Set up Elixir (released)
+      if: ${{!matrix.dev}}
       uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
       with:
         otp-version: ${{matrix.otp}}
         elixir-version: ${{matrix.elixir}}
+
+
+    - name: Set up Elixir (development)
+      if: ${{matrix.dev}}
+      uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+      with:
+        otp-version: ${{matrix.otp}}
+        elixir-version: ${{matrix.elixir}}
+        version-type: strict
 
     - name: Restore dependencies cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
