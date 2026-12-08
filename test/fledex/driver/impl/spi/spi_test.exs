@@ -1,3 +1,6 @@
+# Copyright 2026, Matthias Reik <fledex@reik.org>
+#
+# SPDX-License-Identifier: Apache-2.0
 defmodule Fledex.Driver.Impl.Spi.SpiTest do
   use ExUnit.Case, async: false
 
@@ -10,6 +13,7 @@ defmodule Fledex.Driver.Impl.Spi.SpiTest do
         def configure(config) do
           config
         end
+
         @impl Fledex.Driver.Impl.Spi
         def convert_to_bits(_rgbw, _config) do
           <<>>
@@ -18,7 +22,11 @@ defmodule Fledex.Driver.Impl.Spi.SpiTest do
 
       assert TestSpi.__info__(:functions) |> Enum.member?({:convert_to_bits, 2})
       assert TestSpi.__info__(:functions) |> Enum.member?({:configure, 1})
-      assert TestSpi.__info__(:attributes) |> Keyword.get_values(:behaviour) == [[Fledex.Driver.Impl.Spi], [Fledex.Driver.Interface]]
+
+      assert TestSpi.__info__(:attributes) |> Keyword.get_values(:behaviour) == [
+               [Fledex.Driver.Impl.Spi],
+               [Fledex.Driver.Interface]
+             ]
     end
   end
 end
