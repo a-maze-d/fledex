@@ -34,9 +34,9 @@ jobs:
             otp: 29
             coverage: true
             other_checks: true
-          - elixir: 1.21.0-rc.0-otp-29
-            otp: 29
-            dev: true
+          # - elixir: 1.21.0-rc.0-otp-29
+          #   otp: 29
+          #   dev: true
     steps:
     - name: Harden the runner (Audit all outbound calls)
       uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0 
