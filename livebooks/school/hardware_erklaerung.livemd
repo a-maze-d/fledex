@@ -4,16 +4,69 @@ Copyright 2025, Matthias Reik <fledex@reik.org>
 SPDX-License-Identifier: Apache-2.0
 -->
 
-<!-- livebook:{"file_entries":[{"name":"hardware.drawio.svg","type":"attachment"}]} -->
+<!-- livebook:{"file_entries":[{"name":"hardware-Page-2.drawio.svg","type":"attachment"},{"name":"hardware.drawio.svg","type":"attachment"}]} -->
 
 # Schule: Hardware Erklärung
 
-## Section
+## Einleitung
 
-<video src="https://private-user-images.githubusercontent.com/988563/726743859-46709f03-3769-4f46-bda1-a982e618606f.mp4" type="video/mp4" preload="auto" crossorigin="anonymous" style="max-height:640px; min-height: 200px" loop controls autoplay muted controls />
+Es ist nicht ganz einfach zu verstehen wie elektronische Hardware funktioniert. Die richtige Verkabelung sieht in etwa so aus und ist noch nicht so kompliziert:
 
-```elixir
+![](https://raw.githubusercontent.com/a-maze-d/fledex/main/pages/assets/hardware-Page-2.drawio.svg)
 
-```
+Die Verkablung ist die eine Sache, aber zu verstehen wie das ganze wirklich funktioniert, vor allem ohne technisches Wissen, ist nicht ganz einfach.
 
-![](assets/hardware.drawio.svg)
+Dies hier ist ein Versuch es anschaulich zu erklaeren und deshalb ist kein technisches Wissen notwendig.
+
+## Die verschiedenen Hardware Elemente
+
+Wir schauen uns jetzt an wie unser kleiner Computer (RaspberryPi, kurz auch RPI genannt) Informationen zu den verschiedenen LEDs schicken kann. Dazu schauen wir uns die verschiedenen Elemente genauer an.
+
+* **RPI:** ist dafuer verantwortlich die Informationen vorzubereiten. Wir schauen uns weiter unten genauer an was er genau macht. Sobald er damit fertig ist schickt er die Daten auf die Reise ueber den Bus, um ganz genau zu sein ueber einen sogenannten SPI ([Serial Peripheral Interface](https://de.wikipedia.org/wiki/Serial_Peripheral_Interface)) Bus.
+* **Bus:** Der Bus ist eine elektrische Verbindung zwischen dem RPI und den LEDs. Der Bus muss sich an ganz strikte Vorgaben halten. Er muss die Verkehrsregeln einhalten, wie zum Beispiel wie schnell man fahren darf. Im technischen Sinne sind der Bus und die Strasse eine Einheit.
+* **LEDs:** die LEDs sind 'smarte' LEDs. Sie bestehen aus einem kleinen Chip und der eigentlichen LED. Sie nehmen sich die Informationen vom Bus die sie brauchen und schicken den Rest weiter.
+
+Das folgende Video veranschaulicht das Prinzip:
+
+![](https://github.com/a-maze-d/fledex_manim/blob/main/bus_led_explanation.gif?raw=true)
+
+<!-- livebook:{"break_markdown":true} -->
+
+* Der Bus wird vom RPI beladen
+* Die Date kommen an jeder LED vorbei. Die Informationen die die LED braucht werden vom Bus genommen.
+* Die Daten fliessen dann weiter zur naechsten LED.
+* Sollte es noch ueberfluessige Daten geben, werden die am Ende einfach ignoriert.
+
+Sobald der Bus alle LEDs durchlaufen hat, koenne wir (nach einer kurzen Pause) einen neuen Bus (mit neuen Daten) beladen und losschicken.
+
+## Die Daten
+
+Die Daten fuer eine LED bestehen (in der Regel) aus 3 Informationen: Wie hell sollen die 3 Grundfarben (rot, gruen, blau) der LED leuchten?
+
+Dies wird mit einem Zahlenwert von `0` (Grundfarbe is aus) bis `255` (Grundfarbe leuchtet mit maximaler Helligkeit) angegeben.
+
+Daraus ergibt sich die Anzahl der moeglichen Farben die jede LED anzeigen kann:
+
+$$
+\begin{aligned}
+{Farben} & = {Werte}^{Grundfarben} \\
+   & = 256^3 \\
+   & = 256 \times 256 \times 256 \\
+   & = 16\ 777\ 216 \\
+   & = 16.7\ Millionen
+\end{aligned}
+$$
+
+Die Angabe `16.7 Millionen Farben` hoert man auch oft bei Bildschirmen. Dort findet man diese Angabe aus genau dem gleichen Grund.
+
+Die Daten werden dann einfach nacheinander an den SPI Bus geschickt. Wie bereits oben erwaehnt, nimmt sich jede LED 3 Werte vom Bus und leuchtet dann in der korrekten Farbe
+
+## Animationen
+
+Die LEDs behalten ihre Farbe, bis sie neue Informationen erhalten (also bis neue Daten ueber den Bus kommen). Wenn man also die LEDs wieder ausschalten moechte, muss man die entsprechenden Daten ueber den Bus schicken.
+
+So erzeugt man auch eine Animation. Man muss "nur" die richtigen Daten im richtigen Takt ueber den Bus schicken. Das mit dem "nur" erweist sich allerdings als schwieriger als man denkt.
+
+## Nachwort
+
+Die obige Beschreibung ist eine starke Vereinfachung um sich den Vorgang etwas vorstellen zu koennen. Deshalb sollte sie nicht auf 100% Richtigkeit ueberprueft werden.
